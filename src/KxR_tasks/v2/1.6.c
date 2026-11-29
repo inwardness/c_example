@@ -17,11 +17,12 @@ int main(void)
                 ++nwhite;
                     else
                         ++nother;
+    }
         printf("numbers=");
             for ( i = 0; i < 10; i++)
                 printf("%d",ndigit[i]);
             printf(", symbol devider = %d, other=%d\n",nwhite,nother);
-    }
+
 return 0;
 
 }
