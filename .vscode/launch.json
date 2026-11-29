@@ -2,6 +2,11 @@
   "version": "2.0.0",
   "configurations": [
     {
+      "name": "(Windows) Attach",
+      "type": "cppvsdbg",
+      "request": "attach",
+    },
+    {
       "name": "C: debug active file",
       "type": "cppdbg",
       "request": "launch",
@@ -27,7 +32,7 @@
       ],
       "windows": {
         "program": "${fileDirname}\\${fileBasenameNoExtension}.exe",
-        "miDebuggerPath": "C:\\msys64\\mingw64\\bin\\gdb.exe"
+        "miDebuggerPath": "C:\\msys64\\ucrt64\\bin\\gdb.exe"
       },
       "linux": {
         "miDebuggerPath": "/usr/bin/gdb"
