@@ -1,11 +1,20 @@
 #include <stdio.h>
-/*output EOF*/
-int main()
-{
-    int c;
-        while ((c=getchar())!=EOF)
+int power(int m,int n);
+//test power function
+int main(){
 
-            printf("%c",c);
-        printf("%d",c);
-        return 0;
+    for (int i = 0; i < 10; i++)
+        printf("%d %d %d\n",i,power(2,i),power(-3,i));
+return 0;
+}
+
+//base powered by n-times; n>=0
+
+int power(int base,int n){
+        int p;
+        p=1;
+        for (int i = 0; i <= n; i++){
+            p=p*base;
+        }
+return p;
 }
