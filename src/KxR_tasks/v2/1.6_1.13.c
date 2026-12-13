@@ -18,24 +18,32 @@ while ((c=getchar())!=EOF){
             if (nword>MAXLENGTH){
                 ++overflow;
             }else{
-                ++nword;
+                ++nmass[nword-1];
             }
-            ++nmass[nword-1];
             nword=0;
         }
     }else if (state==OUT){
                 state=IN;
                 ++nword;
-    }else{
+            }else{
                 ++nword;
-    }
+            }
 }
+
+if (nword>0){
+    if (nword>MAXLENGTH){
+        ++overflow;
+        }else{
+        ++nmass[nword-1];
+        }
+    nword=0;
+}
+
 
 for ( i = 0; i < MAXLENGTH; i++){
     if (nmax<nmass[i]){
         nmax=nmass[i];
         }
-        printf("%d",nmass[i]);
     }
 printf("\n");
 printf("maximum words value:-%d\n",nmax);
@@ -54,8 +62,9 @@ for ( j = nmax; j > 0; j--){
 }
 
 for ( i = 0; i < MAXLENGTH; i++){
-    printf("%d ",i+1);
+    printf("%2d ",i+1);
 }
+putchar('\n');
 printf("massive with words length value:\n");
 return 0;
 }
