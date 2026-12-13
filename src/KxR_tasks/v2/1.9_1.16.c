@@ -10,7 +10,7 @@ int main(){
     char line[MAXLINE];
     char longest[MAXLINE];
     max=0;
-
+    len=0;
     while ((len=getline(line,MAXLINE))>0){
         if (len>max){
             max=len;
@@ -21,28 +21,26 @@ int main(){
     if (max>0){
         printf("%s\n",longest);
         printf("%d %d\n",max,MAXLINE);
-        return 0;
     }
-
+return 0;
 }
 
 int getline(char line[],int maxline){
     int c,i;
-    for ( i = 0; ((c=getchar())!=EOF) && c!='\n'; i++){
+    for ( i = 0;  ((c=getchar())!=EOF) && c!='\n'; i++){
         if (i < maxline-1){
             line[i]=c;
-        }else if(i == maxline-1){
+        }else if (i == maxline-1){
             line[i]=c;
             ++i;
             line[i]='\0';
-        return i;
         }
-            if(c=='\n'){
-                 line[i]=c;
-                ++i;
-            }
     }
-    line[i]='\0';
+        if (c=='\n' && i < maxline-1){
+            line[i]=c;
+            ++i;
+            line[i]='\0';
+        }
 return i;
 }
 
