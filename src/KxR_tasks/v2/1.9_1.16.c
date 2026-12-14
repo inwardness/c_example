@@ -5,6 +5,7 @@ int getline(char line[],int maxline);
 void copy(char to[],char from[]);
 
 int main(){
+    int i;
     int len;
     int max;
     char line[MAXLINE];
@@ -22,24 +23,26 @@ int main(){
         printf("%s\n",longest);
         printf("%d %d\n",max,MAXLINE);
     }
+    for ( i = 0; i < MAXLINE -1; i++){
+        printf("%c",line[i]);
+    }
+
 return 0;
 }
 
 int getline(char line[],int maxline){
     int c,i;
-    for ( i = 0;  ((c=getchar())!=EOF) && c!='\n'; i++){
-        if (i < maxline-1){
-            line[i]=c;
-        }else if (i == maxline-1){
+    for ( i = 0; i < maxline-1 && ((c=getchar())!=EOF) && c!='\n'; i++){
+        line[i]=c;
+        if (c=='\n'){
             line[i]=c;
             ++i;
-            line[i]='\0';
         }
+        line[i]='\0';
     }
-        if (c=='\n' && i < maxline-1){
-            line[i]=c;
+   while (c!='\n' && c!=EOF){
+            c=getchar();
             ++i;
-            line[i]='\0';
         }
 return i;
 }

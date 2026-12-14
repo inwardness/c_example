@@ -1,28 +1,23 @@
 #include <stdio.h>
-#define N 26
+#define N 29
 //counting symbols in text for print gistogram view
 int main(void){
-    int c,cmax;
+    int c,i,j;
    int max=0;
     int nmass[N]={'a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','w','z',' ','\t','\n'};
 
     int cmass[N];
-        for (int j = 0; j < N; j++){cmass[j]='\0';}
+        for ( i = 0; i < N; i++){cmass[i]=0;}
 
 
     while ((c=getchar())!=EOF){
         for (int i = 0; i < N; i++){
             if (c==nmass[i]){
-                cmax = i;
-                for (int j = 0; j < N; j++){
-                    if (j==cmax){
-                        ++cmass[j];
-                    }
-                }
+                ++cmass[i];
             }
         }
     }
-    for (int i = 0; i < N; i++){
+    for ( i = 0; i < N; i++){
         if (cmass[i]>max){
             max=cmass[i];
            // printf("%d ",max);
@@ -30,8 +25,8 @@ int main(void){
     }
     putchar('\n');
 
-for (int j = max; j > 0; j--){
-    for (int i = 0; i < N; i++){
+for ( j = max; j > 0; j--){
+    for ( i = 0; i < N; i++){
         if (cmass[i]>=j){
             putchar('|');
             putchar(' ');
@@ -43,12 +38,12 @@ for (int j = max; j > 0; j--){
     putchar('\n');
 }
 
-    for (int i = 0; i < N; i++){
+    for ( i = 0; i < N; i++){
         printf("%d ",cmass[i]);
     }
         putchar('\n');
 
-    for (int i = 0; i < N; i++){
+    for ( i = 0; i < N; i++){
     printf("%c ",nmass[i]);
     }
 }
