@@ -1,30 +1,27 @@
 #include <stdio.h>
-#define MAXLINE 20
+#define MAXLINE 80
 
 int getline(char line[],int maxline);
 void copy(char to[],char from[]);
 
 int main(){
 
-    int minimumcharacters=5;
+    int minimumcharacters=15;
     int len=0;
-    int min=0;
     char line[MAXLINE];
     char longest[MAXLINE];
 
     while ((len=getline(line,MAXLINE))>0){
-
-            copy(longest,line);
+        if(len>minimumcharacters){
+           copy(longest,line);
+           printf("%s",longest);
         }
-    if (len > 0){
-            printf("%s",longest);
-            printf("%d %d\n",min,MAXLINE);
-        }
+    }
 return 0;
 }
 
 int getline(char line[],int maxline){
-    int c,i;
+    int c=0,i;
     for ( i = 0; i < maxline-1 && ((c=getchar())!=EOF) && c!='\n'; ++i){
         line[i]=c;
     }
@@ -38,6 +35,6 @@ return i;
 
 void copy(char to[],char from[]){
     int i=0;
-        while ((to[i]=from[i])!=EOF)
+        while ((to[i]=from[i])!='\0')
         ++i;
 }
