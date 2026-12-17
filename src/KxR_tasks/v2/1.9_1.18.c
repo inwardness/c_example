@@ -26,7 +26,16 @@ int getline(char line[],int maxline){
     for ( i = 0; i < maxline-1 && ((c=getchar())!=EOF) && c!='\n'; i++){
         if (c==' ' || c=='\t'){
             ++space;
-
+            if (space==1){
+                line[i]=' ';
+            }
+            else
+                if (space>1){
+                --i;
+                }
+        }else{
+            space=0;
+            line[i]=c;
         }
     }
     if (c=='\n'){
