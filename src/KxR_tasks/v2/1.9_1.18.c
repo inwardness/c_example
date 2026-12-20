@@ -1,7 +1,6 @@
 #include <stdio.h>
+
 #define MAXLINE 1000
-#define IN 1
-#define OUT 0
 int getline(char line[], int maxline);
 void copy(char from[], char to[]);
 
