@@ -13,7 +13,7 @@ int main(){
     while ((len=getline(line,MAXLINE))>0){
         copy(finline,line);
         revers(finline,MAXLINE);
-        printf("%s\n",finline);
+        printf("%s",finline);
     }
 return 0;
 }
@@ -37,7 +37,7 @@ void revers(char finline[], int maxline){
     int chng=0;
     for ( i = 0; i < maxline-1; i++){
         if (finline[i]=='\n'){
-            eof=i;
+            eof=i-1;
         }
     }
         for ( i = 0; i < (eof)/2; i++){
